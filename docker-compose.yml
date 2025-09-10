@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    container_name: app-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./dev.db:/app/dev.db   
+  frontend:
+    build: ./frontend
+    container_name: app-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
